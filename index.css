@@ -1,0 +1,52 @@
+import { useState } from 'react'
+import styles from './TodoInput.module.css'
+
+export default function TodoInput({ onAdd }) {
+  const [value, setValue] = useState('')
+  const [priority, setPriority] = useState('medium')
+
+  const handleSubmit = () => {
+    const trimmed = value.trim()
+    if (!trimmed) return
+    onAdd({ text: trimmed, priority })
+    setValue('')
+    setPriority('medium')
+  }
+
+  const handleKey = (e) => {
+    if (e.key === 'Enter') handleSubmit()
+  }
+
+  return (
+    <div className={styles.wrapper}>
+      <div className={styles.inputRow}>
+        <input
+          className={styles.input}
+          type="text"
+          placeholder="Add a new task..."
+          value={value}
+          onChange={e => setValue(e.target.value)}
+          onKeyDown={handleKey}
+          maxLength={120}
+        />
+        <button className={styles.addBtn} onClick={handleSubmit} aria-label="Add task">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div className={styles.priorities}>
+        <span className={styles.label}>Priority:</span>
+        {['low', 'medium', 'high'].map(p => (
+          <button
+            key={p}
+            className={`${styles.pill} ${styles[p]} ${priority === p ? styles.active : ''}`}
+            onClick={() => setPriority(p)}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}

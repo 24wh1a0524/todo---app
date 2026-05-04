@@ -1,0 +1,42 @@
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progressWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 4px;
+  background: var(--surface-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 32px;
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+
+.summary {
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}

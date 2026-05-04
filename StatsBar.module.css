@@ -1,0 +1,27 @@
+import styles from './FilterBar.module.css'
+
+const FILTERS = ['all', 'active', 'done']
+
+export default function FilterBar({ filter, setFilter, counts, onClearDone }) {
+  return (
+    <div className={styles.bar}>
+      <div className={styles.tabs}>
+        {FILTERS.map(f => (
+          <button
+            key={f}
+            className={`${styles.tab} ${filter === f ? styles.active : ''}`}
+            onClick={() => setFilter(f)}
+          >
+            {f}
+            <span className={styles.count}>{counts[f]}</span>
+          </button>
+        ))}
+      </div>
+      {counts.done > 0 && (
+        <button className={styles.clearBtn} onClick={onClearDone}>
+          Clear done
+        </button>
+      )}
+    </div>
+  )
+}
